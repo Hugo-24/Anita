@@ -68,13 +68,13 @@ const TEXTOS_EJEMPLO = [
 const RECUERDOS = [
   {
     etiqueta: "Un recuerdo",
-    titulo: "La primera vez",
-    texto: "Hubo un momento en que todo comenzó. Y desde entonces, nada ha sido igual.",
+    titulo: "El principio de todo, un simple balón",
+    texto: "Hubo un entrenamiento en que todo comenzó. Y desde entonces, algo cambió.",
   },
   {
-    etiqueta: "Una risa",
-    titulo: "Esa carcajada",
-    texto: "Hay risas que todavía escucho aunque no haya sonido. La tuya es una de ellas.",
+    etiqueta: "Una serie boba",
+    titulo: "Anime",
+    texto: "Hay personajes, frases, momentos que le cambian la vida a uno.",
   },
   {
     etiqueta: "Una conversación",
