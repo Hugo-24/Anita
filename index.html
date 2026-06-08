@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Una página hecha con cariño para celebrar a Anita — recuerdos, palabras y momentos que no se olvidan." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <title>Para Anita</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + Lora (body) + Dancing Script (accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Dancing+Script:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVEGACIÓN FIJA (aparece al bajar)
+       ============================================================ -->
+  <nav id="nav" aria-label="Navegación principal">
+    <div class="nav-logo">Para Anita</div>
+    <ul class="nav-links">
+      <li><a href="#carta">La carta</a></li>
+      <li><a href="#galeria">Recuerdos</a></li>
+      <li><a href="#frases">Palabras</a></li>
+      <li><a href="#recuerdos">Momentos</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================
+       1. PORTADA
+       ============================================================ -->
+  <section id="portada" aria-label="Portada">
+
+    <!-- Pétalos flotantes decorativos -->
+    <div class="portada-deco" aria-hidden="true">
+      <div class="petal petal-1"></div>
+      <div class="petal petal-2"></div>
+      <div class="petal petal-3"></div>
+      <div class="petal petal-4"></div>
+      <div class="petal petal-5"></div>
+      <div class="petal petal-6"></div>
+    </div>
+
+    <div class="portada-inner">
+
+      <!-- Ornamento superior -->
+      <div class="portada-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-icon">✦ ✦ ✦</span>
+        <span class="ornament-line right"></span>
+      </div>
+
+      <p class="portada-eyebrow">Hoy es tu día</p>
+
+      <h1 class="portada-titulo">Para Anita</h1>
+
+      <p class="portada-subtitulo">
+        Un pequeño rincón hecho de recuerdos, palabras y todo lo que no siempre se dice en voz alta.
+      </p>
+
+      <button id="btn-abrir" class="btn-abrir" type="button">
+        Abrir este pequeño regalo
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </button>
+
+    </div>
+
+    <!-- Indicador de scroll -->
+    <div class="scroll-hint" aria-hidden="true">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>desplaza</span>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       2. CARTA
+       ============================================================ -->
+  <section id="carta" aria-label="Carta personal">
+    <div class="carta-wrapper fade-in">
+      <div class="carta-papel">
+
+        <div class="carta-header">
+          <div class="carta-sello" aria-hidden="true">✉</div>
+          <div>
+            <div class="carta-fecha" id="carta-fecha"><!-- fecha dinámica --></div>
+          </div>
+        </div>
+
+        <!-- ✏️  Edita este mensaje directamente en el HTML -->
+        <h2 class="carta-saludo">Querida Anita,</h2>
+
+        <p class="carta-texto">
+          Hay cumpleaños que se celebran con ruido y otros con algo más íntimo —
+          con las palabras que uno guarda para cuando importa de verdad.
+          Este es de esos segundos.
+        </p>
+
+        <p class="carta-texto">
+          No sé si alguna vez te he dicho cuánto agradezco tenerte cerca.
+          Las conversaciones que duran hasta tarde, las risas que aparecen cuando menos se esperan,
+          esa capacidad tuya de hacer que todo parezca un poco más llevadero.
+          Eso no se olvida.
+        </p>
+
+        <p class="carta-texto">
+          Hoy quiero que sepas que este día también me importa a mí.
+          Que me alegra que estés aquí, que existas, que sigas siendo tan tú.
+          Que ojalá este año te traiga todo lo que mereces —
+          y te mereces mucho.
+        </p>
+
+        <p class="carta-texto">
+          Con todo el cariño del mundo,
+        </p>
+
+        <div class="carta-firma">
+          <span class="carta-firma-label">Con mucho amor,</span>
+          <!-- ✏️  Cambia el nombre del remitente si quieres -->
+          <span class="carta-firma-nombre">Hugito</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. GALERÍA
+       ============================================================ -->
+  <section id="galeria" aria-label="Galería de recuerdos">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" aria-hidden="true">Álbum</div>
+      <h2 class="section-titulo">Momentos guardados</h2>
+      <p class="section-desc">Cada foto guarda algo que las palabras no alcanzan a decir.</p>
+    </div>
+
+    <!-- Las fotos se renderizan aquí con JavaScript -->
+    <div id="galeria-grid" class="galeria-grid" role="list" aria-label="Galería de fotos"></div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de foto" tabindex="-1">
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="lightbox-close" aria-label="Cerrar">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       4. FRASES Y POEMAS
+       ============================================================ -->
+  <section id="frases" aria-label="Frases y poemas">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" aria-hidden="true">Palabras</div>
+      <h2 class="section-titulo">Cosas escritas para ti</h2>
+      <p class="section-desc">Fragmentos, notas, poemas — pequeñas cartas sin sobre.</p>
+    </div>
+
+    <!-- Los textos se renderizan aquí con JavaScript -->
+    <div id="frases-grid" class="frases-grid" aria-label="Textos y frases"></div>
+  </section>
+
+  <!-- ============================================================
+       5. RINCÓN DE RECUERDOS
+       ============================================================ -->
+  <section id="recuerdos" aria-label="Rincón de recuerdos">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" aria-hidden="true">Línea de tiempo</div>
+      <h2 class="section-titulo">Un rincón de recuerdos</h2>
+      <p class="section-desc">No hacen falta fechas. Solo momentos.</p>
+    </div>
+
+    <!-- Los recuerdos se renderizan aquí con JavaScript -->
+    <div id="recuerdos-linea" class="recuerdos-linea"></div>
+  </section>
+
+  <!-- ============================================================
+       6. CIERRE
+       ============================================================ -->
+  <footer id="cierre" aria-label="Mensaje final">
+
+    <div class="cierre-estrellas" aria-hidden="true">
+      <span class="estrella">✦</span>
+      <span class="estrella">✦</span>
+      <span class="estrella">✦</span>
+      <span class="estrella">✦</span>
+      <span class="estrella">✦</span>
+    </div>
+
+    <!-- ✏️  Edita el mensaje de cierre directamente aquí -->
+    <h2 class="cierre-titulo">Que sea un año luminoso</h2>
+
+    <p class="cierre-mensaje">
+      Que cada cosa buena que sembraste vuelva a ti multiplicada.
+      Que te rodeen las personas que te merecen.
+      Que tengas más días tranquilos que tormentosos,
+      más risas que dudas, más luz que sombra.
+    </p>
+
+    <!-- ✏️  Cambia la firma si quieres -->
+    <p class="cierre-firma">Con mucho cariño, Hugito ✦</p>
+
+    <button class="btn-arriba" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      aria-label="Volver al inicio">
+      ↑ Volver al inicio
+    </button>
+
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
